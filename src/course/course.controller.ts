@@ -62,6 +62,11 @@ export class CourseController{
     return this.courseService.mapAssignmentToCourse(courseId, assignmentId);
     }
 
+    // @UseGuards(JwtAuthGuard, RoleGuard)
+    @Get('counts')
+    getCounts() {
+    return this.courseService.getDashboardCount();
+    }
     
     @UseGuards(JwtAuthGuard,RoleGuard)
     @Roles('admin')
